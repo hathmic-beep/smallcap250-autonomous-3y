@@ -329,18 +329,18 @@
     {
       "Date": "2026-10-01",
       "Action": "SELL",
-      "Symbol": "HONASA",
-      "Qty": 165,
-      "Price": 427.35,
-      "PnL_Pct": -6.2
-    },
-    {
-      "Date": "2026-10-01",
-      "Action": "SELL",
       "Symbol": "NETWEB",
       "Qty": 20,
       "Price": 4545.0,
       "PnL_Pct": 43.82
+    },
+    {
+      "Date": "2026-10-01",
+      "Action": "SELL",
+      "Symbol": "HONASA",
+      "Qty": 165,
+      "Price": 427.35,
+      "PnL_Pct": -6.2
     },
     {
       "Date": "2026-10-01",
@@ -449,18 +449,18 @@
     {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "CHENNPETRO",
-      "Qty": 43,
-      "Price": 1318.0,
-      "PnL_Pct": -12.6
-    },
-    {
-      "Date": "2026-12-01",
-      "Action": "SELL",
       "Symbol": "GRANULES",
       "Qty": 95,
       "Price": 814.85,
       "PnL_Pct": 4.47
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "CHENNPETRO",
+      "Qty": 43,
+      "Price": 1318.0,
+      "PnL_Pct": -12.6
     },
     {
       "Date": "2026-12-01",

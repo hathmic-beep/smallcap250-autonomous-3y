@@ -1,0 +1,522 @@
+{
+  "window_start": "2023-10-03",
+  "window_end": "2026-12-11",
+  "initial_capital": 1000000.0,
+  "final_nav": 2239422.63,
+  "total_return_pct": 123.94,
+  "cagr_pct": 28.76,
+  "max_drawdown_pct": -26.58,
+  "total_trades": 398,
+  "open_positions_count": 20,
+  "active_holdings": [
+    {
+      "symbol": "ABDL",
+      "qty": 98,
+      "entry_price": 858.4,
+      "last_close": 819.7,
+      "unrealized_pct": -4.51
+    },
+    {
+      "symbol": "ACUTAAS",
+      "qty": 35,
+      "entry_price": 1732.6,
+      "last_close": 4250.0,
+      "unrealized_pct": 145.3
+    },
+    {
+      "symbol": "AETHER",
+      "qty": 59,
+      "entry_price": 1561.0,
+      "last_close": 1925.9,
+      "unrealized_pct": 23.38
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "qty": 42,
+      "entry_price": 1414.5,
+      "last_close": 2440.0,
+      "unrealized_pct": 72.5
+    },
+    {
+      "symbol": "ATHERENERG",
+      "qty": 76,
+      "entry_price": 970.0,
+      "last_close": 2022.0,
+      "unrealized_pct": 108.45
+    },
+    {
+      "symbol": "CEMPRO",
+      "qty": 67,
+      "entry_price": 1375.0,
+      "last_close": 1250.5,
+      "unrealized_pct": -9.05
+    },
+    {
+      "symbol": "CPPLUS",
+      "qty": 18,
+      "entry_price": 3566.0,
+      "last_close": 4309.3,
+      "unrealized_pct": 20.84
+    },
+    {
+      "symbol": "CRAFTSMAN",
+      "qty": 6,
+      "entry_price": 12160.0,
+      "last_close": 13606.0,
+      "unrealized_pct": 11.89
+    },
+    {
+      "symbol": "CUPID",
+      "qty": 774,
+      "entry_price": 82.6,
+      "last_close": 465.2,
+      "unrealized_pct": 463.2
+    },
+    {
+      "symbol": "GLAND",
+      "qty": 21,
+      "entry_price": 3095.9,
+      "last_close": 3320.5,
+      "unrealized_pct": 7.25
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "qty": 8,
+      "entry_price": 10449.0,
+      "last_close": 11406.0,
+      "unrealized_pct": 9.16
+    },
+    {
+      "symbol": "PVRINOX",
+      "qty": 51,
+      "entry_price": 1645.1,
+      "last_close": 1646.9,
+      "unrealized_pct": 0.11
+    },
+    {
+      "symbol": "RUBICON",
+      "qty": 40,
+      "entry_price": 1626.8,
+      "last_close": 1979.8,
+      "unrealized_pct": 21.7
+    },
+    {
+      "symbol": "SAILIFE",
+      "qty": 42,
+      "entry_price": 1565.2,
+      "last_close": 2014.2,
+      "unrealized_pct": 28.69
+    },
+    {
+      "symbol": "SANSERA",
+      "qty": 22,
+      "entry_price": 2200.0,
+      "last_close": 5404.1,
+      "unrealized_pct": 145.64
+    },
+    {
+      "symbol": "SHYAMMETL",
+      "qty": 64,
+      "entry_price": 1320.0,
+      "last_close": 1350.3,
+      "unrealized_pct": 2.3
+    },
+    {
+      "symbol": "SONACOMS",
+      "qty": 119,
+      "entry_price": 775.0,
+      "last_close": 982.6,
+      "unrealized_pct": 26.79
+    },
+    {
+      "symbol": "SYRMA",
+      "qty": 67,
+      "entry_price": 1102.0,
+      "last_close": 1637.5,
+      "unrealized_pct": 48.59
+    },
+    {
+      "symbol": "WELCORP",
+      "qty": 35,
+      "entry_price": 2366.0,
+      "last_close": 2202.6,
+      "unrealized_pct": -6.91
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "qty": 359,
+      "entry_price": 226.7,
+      "last_close": 283.5,
+      "unrealized_pct": 25.06
+    }
+  ],
+  "top_ranked": [
+    {
+      "symbol": "CUPID",
+      "adj_mom": 7.099551252143876,
+      "trend_dist": 1.047458922840125,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 67.04,
+      "mom_pct": 1.0,
+      "trend_pct": 1.0,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7774725274725274
+    },
+    {
+      "symbol": "SANSERA",
+      "adj_mom": 3.0379592040767673,
+      "trend_dist": 0.49377539918035707,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 60.26,
+      "mom_pct": 0.967032967032967,
+      "trend_pct": 0.967032967032967,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7593406593406593
+    },
+    {
+      "symbol": "RUBICON",
+      "adj_mom": 3.235186723110151,
+      "trend_dist": 0.42910788129990873,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 58.72,
+      "mom_pct": 0.989010989010989,
+      "trend_pct": 0.9230769230769231,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7582417582417582
+    },
+    {
+      "symbol": "ATHERENERG",
+      "adj_mom": 2.8723208486948395,
+      "trend_dist": 0.6605509094040884,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 62.9,
+      "mom_pct": 0.9560439560439561,
+      "trend_pct": 0.978021978021978,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7576923076923077
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "adj_mom": 2.260438904072045,
+      "trend_dist": 0.6756086409708455,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 63.7,
+      "mom_pct": 0.9230769230769231,
+      "trend_pct": 0.989010989010989,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7483516483516484
+    },
+    {
+      "symbol": "GLAND",
+      "adj_mom": 2.3577794646805663,
+      "trend_dist": 0.429952997220727,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 62.05,
+      "mom_pct": 0.9340659340659341,
+      "trend_pct": 0.9340659340659341,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7412087912087912
+    },
+    {
+      "symbol": "CPPLUS",
+      "adj_mom": 2.4414100544963975,
+      "trend_dist": 0.4008744094325112,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 57.9,
+      "mom_pct": 0.945054945054945,
+      "trend_pct": 0.9010989010989011,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7384615384615385
+    },
+    {
+      "symbol": "SAILIFE",
+      "adj_mom": 1.9554423921561241,
+      "trend_dist": 0.4200984806748964,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 60.79,
+      "mom_pct": 0.9010989010989011,
+      "trend_pct": 0.9120879120879121,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7252747252747253
+    },
+    {
+      "symbol": "WELCORP",
+      "adj_mom": 2.00466880755156,
+      "trend_dist": 0.3846431625111355,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 53.83,
+      "mom_pct": 0.9120879120879121,
+      "trend_pct": 0.8901098901098901,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7247252747252747
+    },
+    {
+      "symbol": "ACUTAAS",
+      "adj_mom": 1.757776471626892,
+      "trend_dist": 0.34612608967012193,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 58.42,
+      "mom_pct": 0.8791208791208791,
+      "trend_pct": 0.8681318681318682,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.7087912087912088
+    },
+    {
+      "symbol": "SONACOMS",
+      "adj_mom": 1.94184175368501,
+      "trend_dist": 0.3398886634030971,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 59.84,
+      "mom_pct": 0.8901098901098901,
+      "trend_pct": 0.8351648351648352,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.706043956043956
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "adj_mom": 1.6195401658910535,
+      "trend_dist": 0.36844541742655745,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 61.33,
+      "mom_pct": 0.8461538461538461,
+      "trend_pct": 0.8791208791208791,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.6994505494505495
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "adj_mom": 3.092142321149297,
+      "trend_dist": 0.25104595645539707,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 64.2,
+      "mom_pct": 0.978021978021978,
+      "trend_pct": 0.6263736263736264,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.695054945054945
+    },
+    {
+      "symbol": "AETHER",
+      "adj_mom": 1.7189704507142394,
+      "trend_dist": 0.31399240322894006,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 56.95,
+      "mom_pct": 0.8681318681318682,
+      "trend_pct": 0.8021978021978022,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.6917582417582417
+    },
+    {
+      "symbol": "PVRINOX",
+      "adj_mom": 1.3860088507264368,
+      "trend_dist": 0.4321958515421176,
+      "f_score": 0.007999999999999993,
+      "rsi_14w": 61.16,
+      "mom_pct": 0.7692307692307693,
+      "trend_pct": 0.945054945054945,
+      "fund_pct": 0.5054945054945055,
+      "score": 0.6857142857142857
+    }
+  ],
+  "recent_trades": [
+    {
+      "Date": "2026-09-01",
+      "Action": "BUY",
+      "Symbol": "TDPOWERSYS",
+      "Qty": 84,
+      "Price": 778.5,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-10-01",
+      "Action": "SELL",
+      "Symbol": "HONASA",
+      "Qty": 165,
+      "Price": 427.35,
+      "PnL_Pct": -6.2
+    },
+    {
+      "Date": "2026-10-01",
+      "Action": "SELL",
+      "Symbol": "NETWEB",
+      "Qty": 20,
+      "Price": 4545.0,
+      "PnL_Pct": 43.82
+    },
+    {
+      "Date": "2026-10-01",
+      "Action": "BUY",
+      "Symbol": "WELSPUNLIV",
+      "Qty": 359,
+      "Price": 226.7,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-10-01",
+      "Action": "BUY",
+      "Symbol": "AZAD",
+      "Qty": 27,
+      "Price": 2982.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-10-21",
+      "Action": "SELL",
+      "Symbol": "KIRLOSENG",
+      "Qty": 37,
+      "Price": 1970.0,
+      "PnL_Pct": 49.24
+    },
+    {
+      "Date": "2026-10-23",
+      "Action": "SELL",
+      "Symbol": "RRKABEL",
+      "Qty": 31,
+      "Price": 2260.0,
+      "PnL_Pct": -6.61
+    },
+    {
+      "Date": "2026-10-26",
+      "Action": "SELL",
+      "Symbol": "TDPOWERSYS",
+      "Qty": 84,
+      "Price": 646.0,
+      "PnL_Pct": -17.02
+    },
+    {
+      "Date": "2026-11-02",
+      "Action": "SELL",
+      "Symbol": "AZAD",
+      "Qty": 27,
+      "Price": 2446.7,
+      "PnL_Pct": -17.95
+    },
+    {
+      "Date": "2026-11-02",
+      "Action": "BUY",
+      "Symbol": "RUBICON",
+      "Qty": 40,
+      "Price": 1626.8,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-11-02",
+      "Action": "BUY",
+      "Symbol": "GLAND",
+      "Qty": 21,
+      "Price": 3095.9,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-11-02",
+      "Action": "BUY",
+      "Symbol": "SAILIFE",
+      "Qty": 42,
+      "Price": 1565.2,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-11-02",
+      "Action": "BUY",
+      "Symbol": "CHENNPETRO",
+      "Qty": 43,
+      "Price": 1508.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-11-05",
+      "Action": "SELL",
+      "Symbol": "MTARTECH",
+      "Qty": 15,
+      "Price": 5990.0,
+      "PnL_Pct": -0.37
+    },
+    {
+      "Date": "2026-11-08",
+      "Action": "SELL",
+      "Symbol": "WELCORP",
+      "Qty": 53,
+      "Price": 2220.0,
+      "PnL_Pct": 60.86
+    },
+    {
+      "Date": "2026-11-08",
+      "Action": "SELL",
+      "Symbol": "HFCL",
+      "Qty": 412,
+      "Price": 203.4,
+      "PnL_Pct": 13.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "CHENNPETRO",
+      "Qty": 43,
+      "Price": 1318.0,
+      "PnL_Pct": -12.6
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "GRANULES",
+      "Qty": 95,
+      "Price": 814.85,
+      "PnL_Pct": 4.47
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "SHRIPISTON",
+      "Qty": 20,
+      "Price": 4218.0,
+      "PnL_Pct": -5.02
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "WELCORP",
+      "Qty": 35,
+      "Price": 2366.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "NAVINFLUOR",
+      "Qty": 8,
+      "Price": 10449.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "PVRINOX",
+      "Qty": 51,
+      "Price": 1645.1,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "SHYAMMETL",
+      "Qty": 64,
+      "Price": 1320.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "CRAFTSMAN",
+      "Qty": 6,
+      "Price": 12160.0,
+      "PnL_Pct": 0.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "BUY",
+      "Symbol": "ABDL",
+      "Qty": 98,
+      "Price": 858.4,
+      "PnL_Pct": 0.0
+    }
+  ]
+}

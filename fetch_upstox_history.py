@@ -30,6 +30,20 @@ ISIN_CANDIDATES = {
 }
 
 
+def clean_upper(val) -> str:
+    if val is None or pd.isna(val):
+        return ""
+    s = str(val).replace("\ufeff", "").strip().upper()
+    return "" if s in {"", "NAN", "NONE", "NULL"} else s
+
+
+def clean_str(val) -> str:
+    if val is None or pd.isna(val):
+        return ""
+    s = str(val).replace("\ufeff", "").strip()
+    return "" if s.upper() in {"NAN", "NONE", "NULL"} else s
+
+
 def find_matching_column(df: pd.DataFrame, candidates: set[str]) -> str | None:
     for col in df.columns:
         cleaned = str(col).replace("\ufeff", "").strip().lower()
@@ -96,14 +110,16 @@ def load_nse_instruments() -> pd.DataFrame:
         raise RuntimeError("Upstox NSE instrument list came back empty.")
 
     if "segment" in df.columns:
-        df = df[df["segment"].astype(str).str.upper().isin(["NSE_EQ", "NSE_INDEX"])].copy()
+        seg = df["segment"].map(clean_upper)
+        df = df[seg.isin(["NSE_EQ", "NSE_INDEX"])].copy()
     if "instrument_type" in df.columns:
-        df = df[df["instrument_type"].astype(str).str.upper().isin(["EQ", "INDEX"])].copy()
+        itype = df["instrument_type"].map(clean_upper)
+        df = df[itype.isin(["EQ", "INDEX"])].copy()
 
     for col in ["tradingsymbol", "isin", "instrument_key"]:
         if col not in df.columns:
             df[col] = ""
-        df[col] = df[col].astype(str).str.strip()
+        df[col] = df[col].map(clean_str)
 
     return df
 
@@ -114,24 +130,34 @@ def resolve_instrument_keys(universe_df: pd.DataFrame, inst_df: pd.DataFrame) ->
     if not symbol_col:
         raise RuntimeError(f"Could not find Symbol column in universe CSV. Columns found: {list(universe_df.columns)}")
 
-    by_isin = {
-        r["isin"].upper(): r["instrument_key"]
-        for _, r in inst_df.iterrows()
-        if r["isin"] and r["instrument_key"]
-    }
-    by_sym = {
-        r["tradingsymbol"].upper(): r["instrument_key"]
-        for _, r in inst_df.iterrows()
-        if r["tradingsymbol"] and r["instrument_key"]
-    }
+    by_isin: dict[str, str] = {}
+    by_sym: dict[str, str] = {}
 
-    mapped = []
-    missing = []
-    for _, row in universe_df.iterrows():
-        sym = str(row[symbol_col]).strip().upper()
-        if not sym or sym == "NAN":
+    for isin_val, sym_val, key_val in zip(
+        inst_df["isin"], inst_df["tradingsymbol"], inst_df["instrument_key"]
+    ):
+        k = clean_str(key_val)
+        if not k:
             continue
-        isin = str(row[isin_col]).strip().upper() if isin_col and pd.notna(row[isin_col]) else ""
+        i_clean = clean_upper(isin_val)
+        s_clean = clean_upper(sym_val)
+        if i_clean and i_clean not in by_isin:
+            by_isin[i_clean] = k
+        if s_clean and s_clean not in by_sym:
+            by_sym[s_clean] = k
+
+    mapped: list[tuple[str, str]] = []
+    missing: list[str] = []
+    seen_syms: set[str] = set()
+
+    isin_series = universe_df[isin_col] if isin_col else pd.Series([""] * len(universe_df), index=universe_df.index)
+
+    for raw_sym, raw_isin in zip(universe_df[symbol_col], isin_series):
+        sym = clean_upper(raw_sym)
+        if not sym or sym in seen_syms:
+            continue
+        seen_syms.add(sym)
+        isin = clean_upper(raw_isin)
         key = by_isin.get(isin) or by_sym.get(sym)
         if key:
             mapped.append((sym, key))

@@ -6,10 +6,48 @@ import requests
 import pandas as pd
 
 UNIVERSE_CSV = "data/ind_niftysmallcap250list.csv"
+NSE_SMALLCAP250_CSV_URL = "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
 OHLCV_DIR = "data/ohlcv"
 INSTRUMENTS_URL = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz"
 FROM_DATE = "2022-09-01"
 TO_DATE = "2026-12-11"
+
+FALLBACK_SYMBOLS = [
+    "IDBI", "ATHERENERG", "RBLBANK", "WELCORP", "SONACOMS", "IOB", "GLAND",
+    "NAVINFLUOR", "AEGISLOG", "CPPLUS", "POONAWALLA", "EMCURE", "NH",
+    "ANANDRATHI", "SAILIFE", "HINDCOPPER", "WOCKPHARMA", "SHYAMMETL",
+    "ANGELONE", "STARHEALTH", "DELHIVERY", "ACUTAAS", "NUVAMA", "LALPATHLAB",
+    "PPLPHARMA", "KIMS", "CRAFTSMAN", "KARURVYSYA", "SYRMA", "UCOBANK",
+    "PNBHOUSING", "FORCEMOT", "APOLLOTYRE", "CEAT", "DOMS", "NEULANDLAB",
+    "JINDALSAW", "JYOTICNC", "DATAPATTNS",
+]
+
+
+def ensure_universe_csv(csv_path: str) -> pd.DataFrame:
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+    if os.path.exists(csv_path):
+        df = pd.read_csv(csv_path)
+        if not df.empty:
+            return df
+
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/csv,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    try:
+        resp = requests.get(NSE_SMALLCAP250_CSV_URL, headers=headers, timeout=30)
+        if resp.status_code == 200 and len(resp.content) > 200 and "Symbol" in resp.text:
+            with open(csv_path, "wb") as f:
+                f.write(resp.content)
+            print(f"Downloaded official constituent list to {csv_path}.")
+            return pd.read_csv(csv_path)
+    except Exception as exc:
+        print(f"Could not download NSE CSV automatically ({exc}); using fallback list.")
+
+    fb_df = pd.DataFrame({"Symbol": FALLBACK_SYMBOLS})
+    fb_df.to_csv(csv_path, index=False)
+    print(f"Wrote fallback constituent list ({len(FALLBACK_SYMBOLS)} symbols) to {csv_path}.")
+    return fb_df
 
 
 def load_nse_instruments() -> pd.DataFrame:
@@ -21,7 +59,6 @@ def load_nse_instruments() -> pd.DataFrame:
     if df.empty:
         raise RuntimeError("Upstox NSE instrument list came back empty.")
 
-    # Filter to NSE cash equities safely
     if "segment" in df.columns:
         df = df[df["segment"].astype(str).str.upper().isin(["NSE_EQ", "NSE_INDEX"])].copy()
     if "instrument_type" in df.columns:
@@ -39,10 +76,18 @@ def resolve_instrument_keys(universe_df: pd.DataFrame, inst_df: pd.DataFrame) ->
     symbol_col = next((c for c in ["Symbol", "SYMBOL", "symbol"] if c in universe_df.columns), None)
     isin_col = next((c for c in ["ISIN Code", "ISIN", "isin"] if c in universe_df.columns), None)
     if not symbol_col:
-        raise RuntimeError("Could not find Symbol column in ind_niftysmallcap250list.csv")
+        raise RuntimeError("Could not find Symbol column in universe CSV.")
 
-    by_isin = {r["isin"].upper(): r["instrument_key"] for _, r in inst_df.iterrows() if r["isin"] and r["instrument_key"]}
-    by_sym = {r["tradingsymbol"].upper(): r["instrument_key"] for _, r in inst_df.iterrows() if r["tradingsymbol"] and r["instrument_key"]}
+    by_isin = {
+        r["isin"].upper(): r["instrument_key"]
+        for _, r in inst_df.iterrows()
+        if r["isin"] and r["instrument_key"]
+    }
+    by_sym = {
+        r["tradingsymbol"].upper(): r["instrument_key"]
+        for _, r in inst_df.iterrows()
+        if r["tradingsymbol"] and r["instrument_key"]
+    }
 
     mapped = []
     missing = []
@@ -79,7 +124,6 @@ def fetch_daily_candles(instrument_key: str, from_date: str, to_date: str, token
     if not candles:
         return pd.DataFrame()
 
-    # Upstox candle format: [timestamp, open, high, low, close, volume, oi]
     rows = []
     for c in candles:
         if len(c) >= 6:
@@ -95,15 +139,14 @@ def fetch_daily_candles(instrument_key: str, from_date: str, to_date: str, token
     if not rows:
         return pd.DataFrame()
 
-    df = pd.DataFrame(rows).drop_duplicates("Date").sort_values("Date").reset_index(drop=True)
-    return df
+    return pd.DataFrame(rows).drop_duplicates("Date").sort_values("Date").reset_index(drop=True)
 
 
 def main():
     os.makedirs(OHLCV_DIR, exist_ok=True)
     token = os.environ.get("UPSTOX_ACCESS_TOKEN", "").strip()
 
-    universe_df = pd.read_csv(UNIVERSE_CSV)
+    universe_df = ensure_universe_csv(UNIVERSE_CSV)
     inst_df = load_nse_instruments()
     targets = resolve_instrument_keys(universe_df, inst_df)
 

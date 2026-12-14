@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smallcap 250 Autonomous 3Y Backtest</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+    h1, h2 { margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+    .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; }
+    .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    canvas { width: 100%; max-width: 100%; height: 280px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid #334155; text-align: left; font-size: 13px; }
+    th { background: #0f172a; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <h1>Nifty Smallcap 250 — Autonomous 3Y Backtest</h1>
+  <p id="windowText" style="color:#94a3b8; margin-top:0;">Loading summary...</p>
+
+  <div class="grid" id="metrics"></div>
+  <canvas id="navChart" width="1100" height="280"></canvas>
+
+  <h2>Active Holdings</h2>
+  <table id="holdingsTable">
+    <thead><tr><th>Symbol</th><th>Qty</th><th>Entry</th><th>Last Close</th><th>Unrealized %</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Recent Autonomous Trades</h2>
+  <table id="tradesTable">
+    <thead><tr><th>Date</th><th>Action</th><th>Symbol</th><th>Qty</th><th>Price</th><th>Realized PnL %</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function loadDashboard() {
+      const res = await fetch("outputs/dashboard_data.json");
+      const data = await res.json();
+
+      document.getElementById("windowText").textContent =
+        `Period: ${data.window_start} to ${data.window_end} | Total Trades: ${data.total_trades}`;
+
+      const cards = [
+        ["Final NAV", `Rs ${Number(data.final_nav).toLocaleString("en-IN")}`],
+        ["Total Return", `${data.total_return_pct}%`],
+        ["CAGR", `${data.cagr_pct}%`],
+        ["Max Drawdown", `${data.max_drawdown_pct}%`],
+        ["Open Positions", `${data.open_positions_count}`]
+      ];
+
+      const metricsEl = document.getElementById("metrics");
+      metricsEl.innerHTML = cards.map(([k, v]) =>
+        `<div class="card"><div class="label">${k}</div><div class="val">${v}</div></div>`
+      ).join("");
+
+      const hBody = document.querySelector("#holdingsTable tbody");
+      hBody.innerHTML = (data.active_holdings || []).map(h =>
+        `<tr><td>${h.symbol}</td><td>${h.qty}</td><td>${h.entry_price}</td><td>${h.last_close}</td><td>${h.unrealized_pct}%</td></tr>`
+      ).join("") || `<tr><td colspan="5">No open positions</td></tr>`;
+
+      const tBody = document.querySelector("#tradesTable tbody");
+      tBody.innerHTML = (data.recent_trades || []).slice().reverse().map(t =>
+        `<tr><td>${t.Date}</td><td>${t.Action}</td><td>${t.Symbol}</td><td>${t.Qty}</td><td>${t.Price}</td><td>${t.PnL_Pct}%</td></tr>`
+      ).join("") || `<tr><td colspan="6">No trades recorded</td></tr>`;
+
+      const csvRes = await fetch("outputs/nav_history.csv");
+      const csvText = await csvRes.text();
+      const lines = csvText.trim().split("\n").slice(1);
+      const navs = lines.map(l => parseFloat(l.split(",")[1])).filter(n => !Number.isNaN(n));
+      drawNav(navs);
+    }
+
+    function drawNav(values) {
+      const canvas = document.getElementById("navChart");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (values.length < 2) return;
+
+      const pad = 28;
+      const minV = Math.min(...values);
+      const maxV = Math.max(...values);
+      const span = Math.max(maxV - minV, 1);
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      values.forEach((v, idx) => {
+        const x = pad + (idx / (values.length - 1)) * (canvas.width - pad * 2);
+        const y = canvas.height - pad - ((v - minV) / span) * (canvas.height - pad * 2);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    loadDashboard().catch(err => {
+      document.getElementById("windowText").textContent = "Run autonomous_3y_algo.py first to generate outputs/dashboard_data.json.";
+    });
+  </script>
+</body>
+</html>

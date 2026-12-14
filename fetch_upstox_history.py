@@ -22,13 +22,50 @@ FALLBACK_SYMBOLS = [
     "JINDALSAW", "JYOTICNC", "DATAPATTNS",
 ]
 
+SYMBOL_CANDIDATES = {
+    "symbol", "tradingsymbol", "trading symbol", "ticker", "scrip", "security"
+}
+ISIN_CANDIDATES = {
+    "isin code", "isin", "isin_code"
+}
+
+
+def find_matching_column(df: pd.DataFrame, candidates: set[str]) -> str | None:
+    for col in df.columns:
+        cleaned = str(col).replace("\ufeff", "").strip().lower()
+        if cleaned in candidates:
+            return col
+    for col in df.columns:
+        cleaned = str(col).replace("\ufeff", "").strip().lower()
+        if any(tok in cleaned for tok in ("symbol", "ticker", "tradingsymbol")):
+            return col
+    return None
+
+
+def read_clean_csv(csv_path: str) -> pd.DataFrame:
+    df = pd.read_csv(csv_path, encoding="utf-8-sig")
+    df.columns = [str(c).replace("\ufeff", "").strip() for c in df.columns]
+    return df
+
+
+def write_fallback_universe(csv_path: str) -> pd.DataFrame:
+    fb_df = pd.DataFrame({"Symbol": FALLBACK_SYMBOLS})
+    fb_df.to_csv(csv_path, index=False)
+    print(f"Wrote fallback constituent list ({len(FALLBACK_SYMBOLS)} symbols) to {csv_path}.")
+    return fb_df
+
 
 def ensure_universe_csv(csv_path: str) -> pd.DataFrame:
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
-    if os.path.exists(csv_path):
-        df = pd.read_csv(csv_path)
-        if not df.empty:
-            return df
+
+    if os.path.exists(csv_path) and os.path.getsize(csv_path) > 0:
+        try:
+            df = read_clean_csv(csv_path)
+            if not df.empty and find_matching_column(df, SYMBOL_CANDIDATES) is not None:
+                return df
+            print(f"Existing {csv_path} is empty or missing a symbol column; refreshing.")
+        except Exception as exc:
+            print(f"Failed reading existing {csv_path} ({exc}); refreshing.")
 
     headers = {
         "User-Agent": "Mozilla/5.0",
@@ -36,18 +73,17 @@ def ensure_universe_csv(csv_path: str) -> pd.DataFrame:
     }
     try:
         resp = requests.get(NSE_SMALLCAP250_CSV_URL, headers=headers, timeout=30)
-        if resp.status_code == 200 and len(resp.content) > 200 and "Symbol" in resp.text:
+        if resp.status_code == 200 and len(resp.content) > 200 and "<html" not in resp.text.lower():
             with open(csv_path, "wb") as f:
                 f.write(resp.content)
-            print(f"Downloaded official constituent list to {csv_path}.")
-            return pd.read_csv(csv_path)
+            df = read_clean_csv(csv_path)
+            if not df.empty and find_matching_column(df, SYMBOL_CANDIDATES) is not None:
+                print(f"Downloaded official constituent list to {csv_path} ({len(df)} rows).")
+                return df
     except Exception as exc:
         print(f"Could not download NSE CSV automatically ({exc}); using fallback list.")
 
-    fb_df = pd.DataFrame({"Symbol": FALLBACK_SYMBOLS})
-    fb_df.to_csv(csv_path, index=False)
-    print(f"Wrote fallback constituent list ({len(FALLBACK_SYMBOLS)} symbols) to {csv_path}.")
-    return fb_df
+    return write_fallback_universe(csv_path)
 
 
 def load_nse_instruments() -> pd.DataFrame:
@@ -73,10 +109,10 @@ def load_nse_instruments() -> pd.DataFrame:
 
 
 def resolve_instrument_keys(universe_df: pd.DataFrame, inst_df: pd.DataFrame) -> list[tuple[str, str]]:
-    symbol_col = next((c for c in ["Symbol", "SYMBOL", "symbol"] if c in universe_df.columns), None)
-    isin_col = next((c for c in ["ISIN Code", "ISIN", "isin"] if c in universe_df.columns), None)
+    symbol_col = find_matching_column(universe_df, SYMBOL_CANDIDATES)
+    isin_col = find_matching_column(universe_df, ISIN_CANDIDATES)
     if not symbol_col:
-        raise RuntimeError("Could not find Symbol column in universe CSV.")
+        raise RuntimeError(f"Could not find Symbol column in universe CSV. Columns found: {list(universe_df.columns)}")
 
     by_isin = {
         r["isin"].upper(): r["instrument_key"]

@@ -1,0 +1,50 @@
+name: Smallcap 250 Autonomous 3Y Backtest
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 11 * * 1-5"
+
+permissions:
+  contents: write
+
+jobs:
+  run-algo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch Upstox daily OHLCV & bootstrap fundamentals
+        env:
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+        run: |
+          python fetch_upstox_history.py
+          python fetch_fundamentals.py
+
+      - name: Run 3-year autonomous backtest
+        run: python autonomous_3y_algo.py
+
+      - name: Commit and push updated outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/ data/fundamentals_pit.csv
+          if ! git diff --staged --quiet; then
+            git pull --rebase origin main || true
+            git commit -m "Update 3Y Smallcap 250 autonomous backtest outputs"
+            git push origin HEAD:main
+          else
+            echo "No output changes to commit."
+          fi

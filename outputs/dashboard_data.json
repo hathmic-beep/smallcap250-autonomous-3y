@@ -433,18 +433,18 @@
     {
       "Date": "2026-11-08",
       "Action": "SELL",
-      "Symbol": "WELCORP",
-      "Qty": 53,
-      "Price": 2220.0,
-      "PnL_Pct": 60.86
-    },
-    {
-      "Date": "2026-11-08",
-      "Action": "SELL",
       "Symbol": "HFCL",
       "Qty": 412,
       "Price": 203.4,
       "PnL_Pct": 13.0
+    },
+    {
+      "Date": "2026-11-08",
+      "Action": "SELL",
+      "Symbol": "WELCORP",
+      "Qty": 53,
+      "Price": 2220.0,
+      "PnL_Pct": 60.86
     },
     {
       "Date": "2026-12-01",

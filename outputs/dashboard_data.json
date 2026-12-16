@@ -449,10 +449,10 @@
     {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "GRANULES",
-      "Qty": 95,
-      "Price": 814.85,
-      "PnL_Pct": 4.47
+      "Symbol": "SHRIPISTON",
+      "Qty": 20,
+      "Price": 4218.0,
+      "PnL_Pct": -5.02
     },
     {
       "Date": "2026-12-01",
@@ -465,10 +465,10 @@
     {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "SHRIPISTON",
-      "Qty": 20,
-      "Price": 4218.0,
-      "PnL_Pct": -5.02
+      "Symbol": "GRANULES",
+      "Qty": 95,
+      "Price": 814.85,
+      "PnL_Pct": 4.47
     },
     {
       "Date": "2026-12-01",

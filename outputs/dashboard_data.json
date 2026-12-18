@@ -2,16 +2,16 @@
   "window_start": "2023-10-03",
   "window_end": "2026-12-11",
   "initial_capital": 1000000.0,
-  "final_nav": 2239422.63,
-  "total_return_pct": 123.94,
-  "cagr_pct": 28.76,
-  "max_drawdown_pct": -26.58,
+  "final_nav": 2241513.67,
+  "total_return_pct": 124.15,
+  "cagr_pct": 28.8,
+  "max_drawdown_pct": -26.59,
   "total_trades": 398,
   "open_positions_count": 20,
   "active_holdings": [
     {
       "symbol": "ABDL",
-      "qty": 98,
+      "qty": 99,
       "entry_price": 858.4,
       "last_close": 819.7,
       "unrealized_pct": -4.51
@@ -60,7 +60,7 @@
     },
     {
       "symbol": "CRAFTSMAN",
-      "qty": 6,
+      "qty": 7,
       "entry_price": 12160.0,
       "last_close": 13606.0,
       "unrealized_pct": 11.89
@@ -144,7 +144,7 @@
     },
     {
       "symbol": "WELSPUNLIV",
-      "qty": 359,
+      "qty": 357,
       "entry_price": 226.7,
       "last_close": 283.5,
       "unrealized_pct": 25.06
@@ -346,7 +346,7 @@
       "Date": "2026-10-01",
       "Action": "BUY",
       "Symbol": "WELSPUNLIV",
-      "Qty": 359,
+      "Qty": 357,
       "Price": 226.7,
       "PnL_Pct": 0.0
     },
@@ -362,7 +362,7 @@
       "Date": "2026-10-21",
       "Action": "SELL",
       "Symbol": "KIRLOSENG",
-      "Qty": 37,
+      "Qty": 38,
       "Price": 1970.0,
       "PnL_Pct": 49.24
     },
@@ -433,18 +433,26 @@
     {
       "Date": "2026-11-08",
       "Action": "SELL",
-      "Symbol": "HFCL",
-      "Qty": 412,
-      "Price": 203.4,
-      "PnL_Pct": 13.0
-    },
-    {
-      "Date": "2026-11-08",
-      "Action": "SELL",
       "Symbol": "WELCORP",
       "Qty": 53,
       "Price": 2220.0,
       "PnL_Pct": 60.86
+    },
+    {
+      "Date": "2026-11-08",
+      "Action": "SELL",
+      "Symbol": "HFCL",
+      "Qty": 411,
+      "Price": 203.4,
+      "PnL_Pct": 13.0
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "GRANULES",
+      "Qty": 95,
+      "Price": 814.85,
+      "PnL_Pct": 4.47
     },
     {
       "Date": "2026-12-01",
@@ -461,14 +469,6 @@
       "Qty": 43,
       "Price": 1318.0,
       "PnL_Pct": -12.6
-    },
-    {
-      "Date": "2026-12-01",
-      "Action": "SELL",
-      "Symbol": "GRANULES",
-      "Qty": 95,
-      "Price": 814.85,
-      "PnL_Pct": 4.47
     },
     {
       "Date": "2026-12-01",
@@ -506,7 +506,7 @@
       "Date": "2026-12-01",
       "Action": "BUY",
       "Symbol": "CRAFTSMAN",
-      "Qty": 6,
+      "Qty": 7,
       "Price": 12160.0,
       "PnL_Pct": 0.0
     },
@@ -514,7 +514,7 @@
       "Date": "2026-12-01",
       "Action": "BUY",
       "Symbol": "ABDL",
-      "Qty": 98,
+      "Qty": 99,
       "Price": 858.4,
       "PnL_Pct": 0.0
     }

@@ -433,26 +433,26 @@
     {
       "Date": "2026-11-08",
       "Action": "SELL",
-      "Symbol": "WELCORP",
-      "Qty": 53,
-      "Price": 2220.0,
-      "PnL_Pct": 60.86
-    },
-    {
-      "Date": "2026-11-08",
-      "Action": "SELL",
       "Symbol": "HFCL",
       "Qty": 411,
       "Price": 203.4,
       "PnL_Pct": 13.0
     },
     {
+      "Date": "2026-11-08",
+      "Action": "SELL",
+      "Symbol": "WELCORP",
+      "Qty": 53,
+      "Price": 2220.0,
+      "PnL_Pct": 60.86
+    },
+    {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "SHRIPISTON",
-      "Qty": 20,
-      "Price": 4218.0,
-      "PnL_Pct": -5.02
+      "Symbol": "CHENNPETRO",
+      "Qty": 43,
+      "Price": 1318.0,
+      "PnL_Pct": -12.6
     },
     {
       "Date": "2026-12-01",
@@ -465,10 +465,10 @@
     {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "CHENNPETRO",
-      "Qty": 43,
-      "Price": 1318.0,
-      "PnL_Pct": -12.6
+      "Symbol": "SHRIPISTON",
+      "Qty": 20,
+      "Price": 4218.0,
+      "PnL_Pct": -5.02
     },
     {
       "Date": "2026-12-01",

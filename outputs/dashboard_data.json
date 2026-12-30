@@ -449,14 +449,6 @@
     {
       "Date": "2026-12-01",
       "Action": "SELL",
-      "Symbol": "CHENNPETRO",
-      "Qty": 43,
-      "Price": 1318.0,
-      "PnL_Pct": -12.6
-    },
-    {
-      "Date": "2026-12-01",
-      "Action": "SELL",
       "Symbol": "GRANULES",
       "Qty": 95,
       "Price": 814.85,
@@ -469,6 +461,14 @@
       "Qty": 20,
       "Price": 4218.0,
       "PnL_Pct": -5.02
+    },
+    {
+      "Date": "2026-12-01",
+      "Action": "SELL",
+      "Symbol": "CHENNPETRO",
+      "Qty": 43,
+      "Price": 1318.0,
+      "PnL_Pct": -12.6
     },
     {
       "Date": "2026-12-01",
